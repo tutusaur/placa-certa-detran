@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placa Certa — Guia da Prova Teórica do Detran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ink:#0B2A70;
+    --blue:#1A43BF;
+    --blue-deep:#0B2A70;
+    --yellow:#FFC400;
+    --yellow-deep:#E6A800;
+    --red:#E63946;
+    --green:#1E9E5A;
+    --bg-soft:#F3F6FF;
+    --line:#D9E2F7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter', sans-serif; color:var(--ink); background:var(--white); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.eyebrow,.btn,.logo,.stat-num,.price .val,.plan-name{font-family:'Oswald', sans-serif; letter-spacing:0.02em;}
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:3px solid var(--blue); outline-offset:3px;}
+
+  /* HEADER */
+  header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; text-transform:uppercase; color:var(--blue-deep);}
+  .logo .mark{width:32px; height:32px; background:var(--yellow); border-radius:6px; transform:rotate(45deg); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 3px var(--blue);}
+  .logo .mark span{transform:rotate(-45deg); font-size:14px; font-weight:700; color:var(--blue-deep);}
+  .btn{display:inline-flex; align-items:center; justify-content:center; padding:12px 24px; border-radius:999px; border:none; cursor:pointer; font-size:15px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--yellow); color:var(--blue-deep); box-shadow:0 6px 0 var(--yellow-deep);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(2px); box-shadow:0 3px 0 var(--yellow-deep);}
+  .btn-block{width:100%;}
+  .nav-cta{display:none;}
+  @media(min-width:720px){ .nav-cta{display:inline-flex;} }
+
+  /* HERO */
+  .hero{position:relative; overflow:hidden; padding:64px 0 80px; background:radial-gradient(circle at 85% 10%, rgba(26,67,191,0.06), transparent 45%), radial-gradient(circle at 8% 80%, rgba(255,196,0,0.10), transparent 40%), var(--white);}
+  .hero-grid{display:grid; gap:44px; align-items:center; grid-template-columns:1fr;}
+  @media(min-width:920px){ .hero-grid{grid-template-columns:1.05fr 0.95fr;} }
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--blue-deep); color:var(--white); padding:8px 16px; border-radius:999px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:20px;}
+  .eyebrow::before{content:"▲"; color:var(--yellow); font-size:10px;}
+  .hero h1{font-size:clamp(30px, 4.6vw, 48px); font-weight:700; text-transform:uppercase; line-height:1.1; color:var(--blue-deep); margin-bottom:18px;}
+  .hero h1 em{font-style:normal; background:linear-gradient(180deg, transparent 62%, var(--yellow) 62%);}
+  .hero p.lead{font-size:17px; color:#3a4a72; max-width:54ch; margin-bottom:28px;}
+  .hero-actions{margin-bottom:22px;}
+  .hero-note{font-size:13px; color:#5b6b93; display:flex; align-items:center; gap:8px;}
+  .hero-note svg{width:16px; height:16px; flex:none;}
+
+  /* cover mock */
+  .cover{position:relative; display:flex; justify-content:center;}
+  .cover-card{width:min(320px,80vw); aspect-ratio:3/4; background:linear-gradient(155deg, var(--blue) 0%, var(--blue-deep) 100%); border-radius:20px; box-shadow:0 30px 60px rgba(11,42,112,0.28), 0 0 0 10px var(--white), 0 0 0 11px var(--line); padding:26px; display:flex; flex-direction:column; justify-content:space-between; transform:rotate(-3deg);}
+  .cover-top .eyebrow{background:rgba(255,255,255,0.15); color:#fff; margin-bottom:14px;}
+  .cover-top h3{color:#fff; font-size:22px; text-transform:uppercase; line-height:1.15;}
+  .cover-badge{align-self:flex-start; background:var(--yellow); color:var(--blue-deep); font-family:'Oswald',sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; padding:8px 14px; border-radius:8px;}
+  .cover-icons{display:flex; gap:10px;}
+  .cover-icons svg{width:38px; height:38px;}
+
+  /* SECTIONS */
+  .section{padding:80px 0;}
+  .section-soft{background:var(--bg-soft);}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head .eyebrow{background:var(--white); color:var(--blue-deep); border:1.5px solid var(--blue);}
+  .section-head .eyebrow::before{color:var(--blue);}
+  .section h2{font-size:clamp(24px, 3.2vw, 36px); text-transform:uppercase; color:var(--blue-deep); font-weight:700; line-height:1.15;}
+  .section h2 + p{margin-top:14px; font-size:15.5px; color:#3a4a72;}
+
+  /* incluso: lista + preview */
+  .incluso-grid{display:grid; gap:40px; grid-template-columns:1fr; align-items:center;}
+  @media(min-width:900px){ .incluso-grid{grid-template-columns:1fr 1fr;} }
+  .check-list{display:flex; flex-direction:column; gap:16px; margin:24px 0 28px;}
+  .check-list li{list-style:none; display:flex; gap:12px; align-items:flex-start; font-size:15px; color:#2c3a63;}
+  .check-list .ok{flex:none; width:24px; height:24px; border-radius:50%; background:#E7F6ED; color:var(--green); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;}
+  .preview-card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:0 16px 30px rgba(11,42,112,0.06);}
+  .preview-card h3{font-size:16px; color:var(--blue-deep); text-transform:uppercase; margin-bottom:8px;}
+  .preview-card p{font-size:14px; color:#48598a; margin-bottom:18px;}
+  .preview-q{background:var(--bg-soft); border-radius:12px; padding:16px; font-size:13.5px; color:#2c3a63; margin-bottom:10px;}
+  .preview-q .qn{font-weight:600; color:var(--blue-deep); margin-bottom:8px; display:block;}
+  .preview-q .opt{display:flex; align-items:center; gap:8px; padding:4px 0;}
+  .preview-q .opt.correct{color:var(--green); font-weight:600;}
+  .preview-q .opt .dot{width:16px; height:16px; border-radius:50%; border:2px solid #b9c6ea; flex:none;}
+  .preview-q .opt.correct .dot{background:var(--green); border-color:var(--green);}
+
+  /* comparativo sem/com */
+  .compare-grid{display:grid; gap:24px; grid-template-columns:1fr; margin-top:12px;}
+  @media(min-width:820px){ .compare-grid{grid-template-columns:1fr 1fr;} }
+  .compare-col{border-radius:var(--radius); padding:28px 24px; border:1.5px solid var(--line);}
+  .compare-col.bad{background:#FFF7F7;}
+  .compare-col.good{background:#F2FBF6; border-color:#BFE8CE;}
+  .compare-col h3{font-size:15px; text-transform:uppercase; margin-bottom:16px; color:var(--blue-deep);}
+  .compare-col ul{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .compare-col li{display:flex; gap:10px; font-size:14.5px; color:#33436e; align-items:flex-start;}
+  .compare-col.bad li span.icon{color:var(--red);}
+  .compare-col.good li span.icon{color:var(--green);}
+  .compare-col li span.icon{flex:none; font-weight:700;}
+
+  /* bônus */
+  .bonus-head{text-align:center;}
+  .bonus-total{display:inline-block; background:var(--blue-deep); color:#fff; padding:8px 20px; border-radius:999px; font-family:'Oswald',sans-serif; font-size:14px; text-transform:uppercase; margin-top:8px;}
+  .bonus-grid{display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:36px;}
+  .bonus-card{background:var(--white); border:1.5px dashed var(--blue); border-radius:var(--radius); padding:26px 22px; position:relative;}
+  .bonus-card .icon-wrap{width:64px; height:64px; margin-bottom:16px;}
+  .bonus-card h3{font-size:16px; text-transform:uppercase; color:var(--blue-deep); margin-bottom:8px;}
+  .bonus-card p{font-size:14px; color:#48598a; margin-bottom:16px;}
+  .bonus-price{display:flex; align-items:center; justify-content:space-between; font-size:13px;}
+  .bonus-price .was{text-decoration:line-through; color:#9aa8cf;}
+  .bonus-price .free{background:var(--yellow); color:var(--blue-deep); font-weight:700; padding:4px 10px; border-radius:6px; text-transform:uppercase; font-size:11.5px;}
+  .bonus-sum{text-align:center; margin-top:32px; padding:24px; background:var(--blue-deep); border-radius:var(--radius); color:#fff;}
+  .bonus-sum .was{font-size:14px; color:#c9d5f5; text-decoration:line-through;}
+  .bonus-sum .now{font-family:'Oswald',sans-serif; font-size:26px; color:var(--yellow); text-transform:uppercase; margin-top:4px;}
+
+  /* countdown */
+  .countdown-bar{background:var(--red); color:#fff; text-align:center; padding:12px 16px; font-size:13.5px; font-weight:600;}
+  .countdown-bar span#timer{font-family:'Oswald',sans-serif; font-weight:700; letter-spacing:0.04em;}
+
+  /* planos */
+  .plans-grid{display:grid; gap:26px; grid-template-columns:1fr; margin-top:16px;}
+  @media(min-width:800px){ .plans-grid{grid-template-columns:1fr 1fr;} }
+  .plan{background:var(--white); border:1.5px solid var(--line); border-radius:24px; padding:30px 28px; display:flex; flex-direction:column;}
+  .plan.featured{border-color:var(--blue); box-shadow:0 20px 40px rgba(11,42,112,0.12); position:relative;}
+  .plan.featured::before{content:"Mais escolhido"; position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--yellow); color:var(--blue-deep); font-family:'Oswald',sans-serif; font-size:11px; text-transform:uppercase; font-weight:700; padding:6px 16px; border-radius:999px;}
+  .plan-tag{font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:#7c8ab0; font-weight:600; margin-bottom:6px;}
+  .plan-name{font-size:20px; text-transform:uppercase; color:var(--blue-deep); margin-bottom:14px;}
+  .plan-price{display:flex; align-items:baseline; gap:10px; margin-bottom:4px;}
+  .plan-price .was{font-size:15px; color:#9aa8cf; text-decoration:line-through;}
+  .plan-price .now{font-family:'Oswald',sans-serif; font-size:34px; font-weight:700; color:var(--blue-deep);}
+  .plan-price-note{font-size:12.5px; color:#7c8ab0; margin-bottom:20px;}
+  .plan ul{list-style:none; display:flex; flex-direction:column; gap:11px; margin-bottom:24px;}
+  .plan li{font-size:14px; display:flex; gap:9px; align-items:flex-start; color:#33436e;}
+  .plan li.no{color:#9aa8cf;}
+  .plan li .icon{flex:none; font-weight:700;}
+  .plan li:not(.no) .icon{color:var(--green);}
+  .plan li.no .icon{color:#c3cbe4;}
+  .plan .btn{margin-top:auto;}
+
+  /* prova social numérica */
+  .band{background:var(--blue-deep); color:var(--white); padding:44px 0; text-align:center;}
+  .band .stat-num{font-family:'Oswald',sans-serif; font-size:clamp(28px,4vw,40px); color:var(--yellow); font-weight:700;}
+  .band p{color:#c9d5f5; font-size:14px; margin-top:6px;}
+
+  /* depoimentos */
+  .testi-grid{display:grid; gap:22px; grid-template-columns:1fr; margin-top:16px;}
+  @media(min-width:760px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+  .testi{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; gap:16px;}
+  .testi .stars{color:var(--yellow-deep); font-size:14px; letter-spacing:2px;}
+  .testi p.quote{font-size:14.5px; color:#33436e;}
+  .testi .who{display:flex; align-items:center; gap:12px; margin-top:auto;}
+  .avatar{width:40px; height:40px; border-radius:50%; background:var(--blue); color:var(--white); display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-weight:600; font-size:14px; flex:none;}
+  .who .name{font-size:13.5px; font-weight:600; color:var(--blue-deep);}
+  .who .role{font-size:12px; color:#7c8ab0;}
+  .testi-disclaimer{font-size:12px; color:#8393bd; margin-top:20px;}
+
+  /* faq */
+  .faq{max-width:760px; margin:16px auto 0; display:flex; flex-direction:column; gap:12px;}
+  .faq-item{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--white);}
+  .faq-item summary{list-style:none; cursor:pointer; padding:18px 20px; font-weight:600; font-size:15px; color:var(--blue-deep); display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+"; font-size:22px; color:var(--blue); flex:none; line-height:1; transition:transform .2s ease;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item .faq-body{padding:0 20px 18px; font-size:14.5px; color:#48598a;}
+
+  /* garantia */
+  .guarantee{display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; max-width:640px; margin:0 auto;}
+  .guarantee-badge{width:96px; height:96px;}
+  .guarantee ul{list-style:none; display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:center; margin-top:8px;}
+  .guarantee li{font-size:13.5px; color:#33436e; display:flex; align-items:center; gap:6px;}
+  .guarantee li .icon{color:var(--green); font-weight:700;}
+
+  /* cta final */
+  .cta-panel{background:linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%); border-radius:28px; padding:52px 32px; color:var(--white); position:relative; overflow:hidden; text-align:center;}
+  .cta-panel::after{content:""; position:absolute; width:220px; height:220px; background:var(--yellow); opacity:0.12; border-radius:50%; top:-80px; right:-60px;}
+  .cta-panel h2{color:var(--white); font-size:clamp(22px,3vw,32px);}
+  .cta-panel p{color:#dbe4fb; max-width:56ch; margin:14px auto 22px; font-size:15px;}
+  .cta-panel ul{list-style:none; display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:center; margin-bottom:26px; font-size:13px; color:#dbe4fb;}
+  .cta-panel .note{font-size:12.5px; color:#b9c6ea; margin-top:14px;}
+
+  footer{background:var(--blue-deep); color:#aebbe6; padding:36px 0 26px;}
+  .foot-grid{display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:center;}
+  .foot-logo{display:flex; align-items:center; gap:10px; color:var(--white); font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:700;}
+  footer .fine{font-size:12.5px; margin-top:20px; color:#7f8fc2; line-height:1.7;}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<div class="countdown-bar">🔥 Condição especial disponível por mais <span id="timer">05:53</span></div>
+
+<header>
+  <nav class="nav wrap">
+    <div class="logo"><span class="mark"><span>!</span></span> Placa Certa</div>
+    <a class="btn btn-primary nav-cta" href="#planos">Quero garantir meu acesso</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Prova teórica Detran 2026</span>
+      <h1>Passe na prova teórica do Detran <em>já na primeira tentativa</em></h1>
+      <p class="lead">Estude exatamente o que costuma cair na prova: simulados atualizados, respostas comentadas, questões com pegadinhas e o resumo de legislação e placas mais cobradas — tudo em um só lugar.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#planos">Quero garantir meu acesso</a>
+      </div>
+      <div class="hero-note">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" stroke="#1A43BF" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="#1A43BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Acesso liberado na hora, direto no seu celular
+      </div>
+    </div>
+
+    <div class="cover">
+      <div class="cover-card">
+        <div class="cover-top">
+          <span class="eyebrow">Material digital</span>
+          <h3>Guia completo da prova teórica</h3>
+        </div>
+        <div class="cover-icons" aria-hidden="true">
+          <svg viewBox="0 0 84 84"><polygon points="42,6 78,72 6,72" fill="#FFC400" stroke="#0B2A70" stroke-width="6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="#fff" stroke="#FFC400" stroke-width="7"/></svg>
+          <svg viewBox="0 0 84 84"><polygon points="26,6 58,6 78,26 78,58 58,78 26,78 6,58 6,26" fill="#E63946"/></svg>
+        </div>
+        <div class="cover-badge">Edição 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE ESTÁ INCLUSO -->
+<section class="section" id="incluso">
+  <div class="wrap">
+    <div class="incluso-grid">
+      <div>
+        <span class="eyebrow">O que está incluso</span>
+        <h2>Material digital completo</h2>
+        <ul class="check-list">
+          <li><span class="ok">✓</span>Simulados completos e atualizados para a prova de 2026</li>
+          <li><span class="ok">✓</span>Todas as respostas comentadas, explicadas passo a passo</li>
+          <li><span class="ok">✓</span>Acesso imediato pelo celular, tablet ou computador</li>
+          <li><span class="ok">✓</span>Arquivo disponível para baixar e imprimir quando quiser</li>
+        </ul>
+        <a class="btn btn-primary" href="#planos">Quero garantir meu acesso</a>
+      </div>
+
+      <div class="preview-card">
+        <h3>Como são os exercícios</h3>
+        <p>Questões no mesmo estilo da prova oficial, com explicação simples logo abaixo de cada resposta.</p>
+        <div class="preview-q">
+          <span class="qn">É permitido usar o celular ao dirigir, mesmo no viva-voz, em qual situação?</span>
+          <div class="opt"><span class="dot"></span>Em qualquer situação, se estiver no viva-voz</div>
+          <div class="opt correct"><span class="dot"></span>Apenas em fone de ouvido, sem segurar o aparelho</div>
+          <div class="opt"><span class="dot"></span>Nunca é permitido em nenhuma hipótese</div>
+        </div>
+        <div class="preview-q">
+          <span class="qn">A placa triangular amarela com borda vermelha indica:</span>
+          <div class="opt correct"><span class="dot"></span>Advertência — atenção a um perigo à frente</div>
+          <div class="opt"><span class="dot"></span>Proibição de uma manobra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Por que se preparar assim</span>
+      <h2>A diferença entre estudar no escuro e estudar com direção</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-col bad">
+        <h3>Sem um material direcionado</h3>
+        <ul>
+          <li><span class="icon">✕</span>Horas perdidas em apostilas longas e difíceis de resumir</li>
+          <li><span class="icon">✕</span>Insegurança na hora da prova por falta de prática real</li>
+          <li><span class="icon">✕</span>Risco de estudar conteúdo que não cai mais</li>
+          <li><span class="icon">✕</span>Chance maior de repetir a prova e gastar de novo</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <h3>Com o guia Placa Certa</h3>
+        <ul>
+          <li><span class="icon">✓</span>Foco só nos assuntos que mais aparecem na prova de 2026</li>
+          <li><span class="icon">✓</span>Prática com questões no formato da avaliação oficial</li>
+          <li><span class="icon">✓</span>Cada resposta explicada de forma direta e objetiva</li>
+          <li><span class="icon">✓</span>Mais segurança pra ir bem já na primeira tentativa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="section" id="bonus">
+  <div class="wrap">
+    <div class="section-head center bonus-head">
+      <span class="eyebrow">Bônus por tempo limitado</span>
+      <h2>3 bônus exclusivos, sem custo</h2>
+      <div class="bonus-total">Valor total dos bônus: R$ 111,00</div>
+    </div>
+
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="icon-wrap"><svg viewBox="0 0 84 84"><rect x="10" y="14" width="64" height="56" rx="8" fill="#1A43BF"/><rect x="20" y="24" width="44" height="8" rx="2" fill="#FFC400"/><rect x="20" y="40" width="44" height="6" rx="2" fill="#fff"/><rect x="20" y="52" width="30" height="6" rx="2" fill="#fff"/></svg></div>
+        <h3>Flashcards de sinalização</h3>
+        <p>Cartões ilustrados pra memorizar placas e regras de forma rápida, em qualquer intervalo do dia.</p>
+        <div class="bonus-price"><span class="was">De R$ 27</span><span class="free">Hoje grátis</span></div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="icon-wrap"><svg viewBox="0 0 84 84"><rect x="12" y="10" width="60" height="64" rx="8" fill="#fff" stroke="#1A43BF" stroke-width="5"/><path d="M24 28l6 6 12-12" stroke="#1E9E5A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="46" width="36" height="5" rx="2" fill="#D9E2F7"/><rect x="24" y="58" width="24" height="5" rx="2" fill="#D9E2F7"/></svg></div>
+        <h3>Checklist de estudos</h3>
+        <p>Uma lista pra organizar sua rotina de revisão e acompanhar o que já foi estudado antes da prova.</p>
+        <div class="bonus-price"><span class="was">De R$ 47</span><span class="free">Hoje grátis</span></div>
+      </div>
+
+      <div class="bonus-card">
+        <div class="icon-wrap"><svg viewBox="0 0 84 84"><polygon points="42,8 76,70 8,70" fill="#FFC400" stroke="#0B2A70" stroke-width="6" stroke-linejoin="round"/><text x="42" y="58" text-anchor="middle" font-family="Oswald" font-size="30" font-weight="700" fill="#0B2A70">!</text></svg></div>
+        <h3>Placas mais cobradas na prova</h3>
+        <p>Um resumo direto com as placas de trânsito que mais aparecem nas provas teóricas.</p>
+        <div class="bonus-price"><span class="was">De R$ 37</span><span class="free">Hoje grátis</span></div>
+      </div>
+    </div>
+
+    <div class="bonus-sum">
+      <div class="was">De R$ 111,00 em bônus</div>
+      <div class="now">Hoje você recebe grátis</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL NUMÉRICA -->
+<section class="band">
+  <div class="wrap">
+    <div class="stat-num">+2.000</div>
+    <p>pessoas já estudaram com o material Placa Certa</p>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section section-soft" id="planos">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Escolha seu plano</span>
+      <h2>Um investimento pequeno pra não repetir a prova</h2>
+    </div>
+
+    <div class="plans-grid">
+      <div class="plan">
+        <div class="plan-tag">Plano essencial</div>
+        <div class="plan-name">Essencial</div>
+        <div class="plan-price"><span class="was">R$ 47</span><span class="now">R$ 17,00</span></div>
+        <div class="plan-price-note">Pagamento único · acesso vitalício</div>
+        <ul>
+          <li><span class="icon">✓</span>Simulados completos</li>
+          <li><span class="icon">✓</span>Respostas comentadas</li>
+          <li><span class="icon">✓</span>Explicações detalhadas</li>
+          <li><span class="icon">✓</span>Acesso imediato</li>
+          <li class="no"><span class="icon">✕</span>Atualizações futuras</li>
+          <li class="no"><span class="icon">✕</span>Ranking de desempenho</li>
+          <li class="no"><span class="icon">✕</span>Relatório de erros</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Quero o plano Essencial</a>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-tag">Pacote completo + bônus</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price"><span class="was">R$ 67</span><span class="now">R$ 27,00</span></div>
+        <div class="plan-price-note">Pagamento único · acesso vitalício</div>
+        <ul>
+          <li><span class="icon">✓</span>Tudo do plano Essencial</li>
+          <li><span class="icon">✓</span>Atualizações futuras incluídas</li>
+          <li><span class="icon">✓</span>Garantia de 7 dias</li>
+          <li><span class="icon">✓</span>Atendimento prioritário</li>
+          <li><span class="icon">🎁</span>Flashcards de sinalização</li>
+          <li><span class="icon">🎁</span>Checklist de estudos</li>
+          <li><span class="icon">🎁</span>Placas mais cobradas na prova</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#">Quero o plano Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Quem já estudou por aqui</span>
+      <h2>O que dizem os alunos</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Os simulados são bem parecidos com a prova real. Cheguei tranquilo no dia."</p>
+        <div class="who"><div class="avatar">R.</div><div><div class="name">R., São Paulo</div><div class="role">Aprovado(a) na 1ª tentativa</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"A parte de placas resolveu meu maior problema — sempre confundia advertência com regulamentação."</p>
+        <div class="who"><div class="avatar">M.</div><div><div class="name">M., Belo Horizonte</div><div class="role">Aprovado(a) na 1ª tentativa</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Gostei do checklist de estudos. Ficou fácil organizar o tempo de revisão até a prova."</p>
+        <div class="who"><div class="avatar">L.</div><div><div class="name">L., Manaus</div><div class="role">Aprovado(a) na 1ª tentativa</div></div></div>
+      </div>
+    </div>
+    <p class="testi-disclaimer">Depoimentos ilustrativos de formato — substitua pelos relatos reais dos seus alunos antes de publicar.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head center" style="margin-bottom:24px;">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Como recebo o material após a compra?</summary>
+        <div class="faq-body">Defina aqui como a entrega acontece (e-mail, área de membros, link direto) antes de publicar.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Quais são as formas de pagamento disponíveis?</summary>
+        <div class="faq-body">Informe aqui os meios de pagamento aceitos (Pix, cartão, boleto etc.).</div>
+      </details>
+      <details class="faq-item">
+        <summary>O material realmente ajuda na preparação para a prova?</summary>
+        <div class="faq-body">O conteúdo foi organizado com foco nos temas mais recorrentes da prova teórica, para tornar o estudo mais direcionado.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Como funciona a garantia de 7 dias?</summary>
+        <div class="faq-body">Se você não ficar satisfeito(a) em até 7 dias após a compra, é só solicitar o reembolso e devolvemos 100% do valor pago.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="section">
+  <div class="wrap">
+    <div class="guarantee">
+      <svg class="guarantee-badge" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#F2FBF6" stroke="#1E9E5A" stroke-width="4"/><path d="M32 48l11 11 21-23" stroke="#1E9E5A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Garantia de satisfação por 7 dias</h2>
+      <p style="color:#3a4a72; font-size:15px;">Sua compra é protegida. Use o material por até 7 dias e, se não fizer sentido pra você, devolvemos 100% do valor pago.</p>
+      <ul>
+        <li><span class="icon">✓</span>Compra protegida</li>
+        <li><span class="icon">✓</span>Liberação imediata</li>
+        <li><span class="icon">✓</span>Garantia de 7 dias</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section section-soft" id="cta-final">
+  <div class="wrap">
+    <div class="cta-panel">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.12); color:#fff;">Oferta por tempo limitado</span>
+      <h2>Prepare-se de um jeito prático, direto e eficiente</h2>
+      <p>Estude com simulados atualizados e aumente suas chances de conquistar sua CNH já na primeira tentativa.</p>
+      <ul>
+        <li>✔ Acesso imediato</li>
+        <li>✔ Pagamento seguro</li>
+        <li>✔ Garantia de 7 dias</li>
+      </ul>
+      <a class="btn btn-primary" href="#planos">Aproveitar esta oferta</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-logo"><span class="mark" style="width:24px;height:24px;background:#FFC400;border-radius:5px;transform:rotate(45deg);display:inline-flex;align-items:center;justify-content:center;"><span style="transform:rotate(-45deg); font-size:11px; color:#0B2A70;">!</span></span> Placa Certa</div>
+      <div style="font-size:13px;">2026 © Placa Certa — Todos os direitos reservados.</div>
+    </div>
+    <p class="fine">Material de apoio aos estudos — não substitui o edital oficial do Detran. Preços, prazos, depoimentos e políticas de pagamento/entrega são ilustrativos e devem ser confirmados antes da publicação.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var timerEl = document.getElementById('timer');
+    var totalSeconds = 5*60 + 53;
+    function tick(){
+      if(totalSeconds <= 0){ timerEl.textContent = "00:00"; return; }
+      totalSeconds--;
+      var m = Math.floor(totalSeconds/60);
+      var s = totalSeconds % 60;
+      timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+    setInterval(tick, 1000);
+  })();
+</script>
+
+</body>
+</html>
